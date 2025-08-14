@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Хто ти з П'ятниці 13-го? | Психологічний тест</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1b1b 50%, #000000 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(255, 0, 0, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(139, 0, 0, 0.3) 0%, transparent 50%);
+            animation: pulse 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.05; }
+            100% { opacity: 0.15; }
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 0;
+        }
+
+        .title {
+            font-size: 3em;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+            color: #ff4444;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #ff4444, 0 0 20px #ff4444, 0 0 30px #ff4444; }
+            to { text-shadow: 0 0 20px #ff4444, 0 0 30px #ff4444, 0 0 40px #ff4444; }
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .quiz-container {
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            border: 2px solid #444;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .question-container {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .question-container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question {
+            font-size: 1.4em;
+            margin-bottom: 25px;
+            color: #fff;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: grid;
+            gap: 15px;
+        }
+
+        .option {
+            background: linear-gradient(45deg, #2a2a2a, #1a1a1a);
+            border: 2px solid #555;
+            border-radius: 10px;
+            padding: 15px 20px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1em;
+            text-align: left;
+        }
+
+        .option:hover {
+            background: linear-gradient(45deg, #444, #333);
+            border-color: #ff4444;
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(255, 68, 68, 0.3);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #333;
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #ff4444, #cc0000);
+            transition: width 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #ccc;
+        }
+
+        .result-container {
+            display: none;
+            text-align: center;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .character-image {
+            width: 250px;
+            height: 250px;
+            margin: 20px auto;
+            border-radius: 15px;
+            border: 3px solid #ff4444;
+            box-shadow: 0 10px 25px rgba(255, 68, 68, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+        }
+
+        .character-name {
+            font-size: 2.5em;
+            color: #ff4444;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        .character-description {
+            font-size: 1.2em;
+            line-height: 1.6;
+            color: #ddd;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+        }
+
+        .restart-btn {
+            background: linear-gradient(45deg, #ff4444, #cc0000);
+            border: none;
+            border-radius: 10px;
+            padding: 15px 30px;
+            color: white;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .restart-btn:hover {
+            background: linear-gradient(45deg, #cc0000, #990000);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 68, 68, 0.4);
+        }
+
+        .start-screen {
+            text-align: center;
+        }
+
+        .start-btn {
+            background: linear-gradient(45deg, #ff4444, #cc0000);
+            border: none;
+            border-radius: 15px;
+            padding: 20px 40px;
+            color: white;
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .start-btn:hover {
+            background: linear-gradient(45deg, #cc0000, #990000);
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(255, 68, 68, 0.5);
+        }
+
+        .intro-text {
+            font-size: 1.1em;
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1 class="title">П'ЯТНИЦЯ 13-ГО</h1>
+            <p class="subtitle">Психологічний тест особистості</p>
+        </div>
+
+        <div class="quiz-container">
+            <div id="start-screen" class="start-screen">
+                <div class="intro-text">
+                    <p>🔪 Вітаємо у світі жахів П'ятниці 13-го! 🔪</p>
+                    <p>Цей психологічний тест допоможе визначити, який персонаж з культової франшизи найбільше відповідає вашій особистості. Відповідайте щиро на всі питання, і ми розкриємо вашу темну сутність...</p>
+                    <p><strong>Готові дізнатися правду про себе?</strong></p>
+                </div>
+                <button class="start-btn" onclick="startQuiz()">Почати тест</button>
+            </div>
+
+            <div id="quiz-content" style="display: none;">
+                <div class="progress-text">Питання <span id="current-question">1</span> з <span id="total-questions">10</span></div>
+                <div class="progress-bar">
+                    <div class="progress" id="progress-bar" style="width: 10%"></div>
+                </div>
+
+                <div class="question-container active" id="question-0">
+                    <h2 class="question">Як ви реагуєте на конфлікт?</h2>
+                    <div class="options">
+                        <div class="option" onclick="selectAnswer(0, 'aggressive')">Атакую першим і не залишаю нікому шансів</div>
+                        <div class="option" onclick="selectAnswer(0, 'strategic')">Планую помста і діють тихо</div>
+                        <div class="option" onclick="selectAnswer(0, 'protective')">Захищаю тих, хто мені дорогий</div>
+                        <div class="option" onclick="selectAnswer(0, 'analytical')">Аналізую ситуацію і шукаю раціональний вихід</div>
+                    </div>
+                </div>
+
+                <div class="question-container" id="question-1">
+                    <h2 class="question">Яке ваше улюблене місце для відпочинку?</h2>
+                    <div class="options">
+                        <div class="option" onclick="selectAnswer(1, 'forest')">Глухий ліс, подалі від людей</div>
+                        <div class="option" onclick="selectAnswer(1, 'camp')">Літній табір біля озера</div>
+                        <div class="option" onclick="selectAnswer(1, 'city')">Великий мегаполіс з його темними вулицями</div>
+                        <div class="option" onclick="selectAnswer(1, 'home')">Затишний дім з сім'єю</div>
+                    </div>
+                </div>
+
+                <div class="question-container" id="question-2">
+                    <h2 class="question">Що вас найбільше мотивує?</h2>
+                    <div class="options">
+                        <div class="option" onclick="selectAnswer(2, 'revenge')">Помста за кривди</div>
+                        <div class="option" onclick="selectAnswer(2, 'justice')">Справедливість і порядок</div>
+                        <div class="option" onclick="selectAnswer(2, 'survival')">Виживання будь-якою ціною</div>
+                        <div class="option" onclick="selectAnswer(2, 'knowledge')">Пізнання і розуміння</div>
+                    </div>
+                </div>
+
+                <div class="question-container" id="question-3">
+                    <h2 class="question">Яка ваша найбільша слабкість?</h2>
+                    <div class="options">
+                        <div class="option" onclick="selectAnswer(3, 'rage')">Неконтрольований гнів</div>
+                        <div class="option" onclick="selectAnswer(3, 'trust')">Довіра до неправильних людей</div>
+                        <div class="option" onclick="selectAnswer(3, 'fear')">Страх перед невідомим</div>
+                        <div class="option" onclick="selectAnswer(3, 'obsession')">Одержимість своїми цілями</div>
+                    </div>
+                </div>
+
+                <div class="question-container" id="question-4">
+                    <h2 class="question">Як ви ставитесь до смерті?</h2>
+                    <div class="options">
+                        <div class="option" onclick="selectAnswer(4, 'tool')">Це інструмент для досягнення цілей</div>
+                        <div class="option" onclick="selectAnswer(4, 'enemy')">Це ворог, якого треба перемогти</div>
+                        <div class="option" onclick="selectAnswer(4, 'fear')">Це те, чого я боюся</div>
+                        <div class="option" onclick="selectAnswer(4, 'mystery')">Це загадка, яку треба розгадати</div>
+                    </div>
+                </div>
+
+                <div class="question-container" id="question-5">
+                    <h2 class="question">Яке у вас хобі?</h2>
+                    <div class="options">
+                        <div class="option" onclick="selectAnswer(5, 'crafts')">Робота руками, створення речей</div>
+                        <div class="option" onclick="selectAnswer(5, 'sports')">Активний спорт і фізичні вправи</div>
+                        <div class="option" onclick="selectAnswer(5, 'reading')">Читання та дослідження</div>
+                        <div class="option" onclick="selectAnswer(5, 'art')">Творчість та мистецтво</div>
+                    </div>
+                </div>
+
+                <div class="question-container" id="question-6">
+                    <h2 class="question">Як ви поводитесь у групі?</h2>
+                    <div class="options">
+                        <div class="option" onclick="selectAnswer(6, 'leader')">Беру на себе лідерство</div>
+                        <div class="option" onclick="selectAnswer(6, 'loner')">Тримаюся осторонь від усіх</div>
+                        <div class="option" onclick="selectAnswer(6, 'follower')">Слідую за сильнішим</div>
+                        <div class="option" onclick="selectAnswer(6, 'observer')">Спостерігаю та аналізую</div>
+                    </div>
+                </div>
+
+                <div class="question-container" id="question-7">
+                    <h2 class="question">Що для вас найважливіше в житті?</h2>
+                    <div class="options">
+                        <div class="option" onclick="selectAnswer(7, 'power')">Влада та контроль</div>
+                        <div class="option" onclick="selectAnswer(7, 'family')">Сім'я та близькі стосунки</div>
+                        <div class="option" onclick="selectAnswer(7, 'freedom')">Особиста свобода</div>
+                        <div class="option" onclick="selectAnswer(7, 'truth')">Істина та знання</div>
+                    </div>
+                </div>
+
+                <div class="question-container" id="question-8">
+                    <h2 class="question">Як ви справляєтесь зі стресом?</h2>
+                    <div class="options">
+                        <div class="option" onclick="selectAnswer(8, 'violence')">Фізично проявляю агресію</div>
+                        <div class="option" onclick="selectAnswer(8, 'isolation')">Ізолююся від інших</div>
+                        <div class="option" onclick="selectAnswer(8, 'action')">Кидаюся в активні дії</div>
+                        <div class="option" onclick="selectAnswer(8, 'analysis')">Аналізую причини стресу</div>
+                    </div>
+                </div>
+
+                <div class="question-container" id="question-9">
+                    <h2 class="question">Яка ваша суперсила?</h2>
+                    <div class="options">
+                        <div class="option" onclick="selectAnswer(9, 'strength')">Нескінченна фізична сила</div>
+                        <div class="option" onclick="selectAnswer(9, 'resilience')">Здатність переживати все</div>
+                        <div class="option" onclick="selectAnswer(9, 'courage')">Безстрашність перед загрозами</div>
+                        <div class="option" onclick="selectAnswer(9, 'intelligence')">Надзвичайний інтелект</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="result-container" class="result-container">
+                <div id="character-image" class="character-image"></div>
+                <div id="character-name" class="character-name"></div>
+                <div id="character-description" class="character-description"></div>
+                <button class="restart-btn" onclick="restartQuiz()">Пройти тест знову</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentQuestion = 0;
+        let answers = {};
+        const totalQuestions = 10;
+
+        const characters = {
+            jason: {
+                name: "Джейсон Вурхіз",
+                emoji: "🔪",
+                description: "Ви - безжальний і рішучий, як легендарний Джейсон Вурхіз. Ваша сила полягає в незламності та відданості своїм принципам. Ви не зупиняєтесь перед перешкодами і завжди досягаєте поставлених цілей. Хоча інші можуть бачити в вас загрозу, насправді ви керуєтесь глибокою потребою в справедливості та захисті того, що вам дорого. Ваша маска - це не лише захист, а символ того, що справжня сила криється всередині."
+            },
+            tommy: {
+                name: "Томмі Джарвіс",
+                emoji: "🛡️",
+                description: "Ви схожі на Томмі Джарвіса - головного героя, який здатен протистояти найстрашнішим загрозам. У вас сильний характер та незламна воля до виживання. Ви готові захищати близьких будь-якою ціною і не здаєтесь навіть у найскладніших ситуаціях. Ваш інтелект допомагає знаходити нестандартні рішення, а мужність дозволяє йти до кінця. Ви - природжений лідер, який надихає інших на боротьбу з темними силами."
+            },
+            alice: {
+                name: "Еліс Харді",
+                emoji: "⚔️",
+                description: "Ваш характер нагадує Еліс Харді - сильну та рішучу жінку, що здатна постояти за себе. Ви поєднуєте в собі чутливість та силу, здатність до співчуття та готовність боротися за правду. У критичних ситуаціях ви проявляєте неймовірну витривалість та кмітливість. Ваша особливість - здатність бачити людяність навіть у найтемніших обставинах та надихати інших на добро попри всі жахи навколо."
+            },
+            dr_crews: {
+                name: "Доктор Крюз",
+                emoji: "🧪",
+                description: "Ви схожі на Доктора Крюза - людину науки, що намагається зрозуміти природу зла. Ваш аналітичний розум та жага до знань є вашими головними інструментами. Ви віриете, що кожну загадку можна розгадати, кожну проблему можна вирішити за допомогою логіки та досліджень. Іноді ваша одержимість пізнанням може призводити до небезпечних ситуацій, але саме ця риса робить вас незамінним у боротьбі з невідомим."
+            }
+        };
+
+        function startQuiz() {
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('quiz-content').style.display = 'block';
+            updateProgress();
+        }
+
+        function selectAnswer(questionIndex, answerValue) {
+            answers[questionIndex] = answerValue;
+            
+            // Hide current question
+            document.getElementById(`question-${questionIndex}`).classList.remove('active');
+            
+            currentQuestion++;
+            
+            if (currentQuestion < totalQuestions) {
+                // Show next question
+                setTimeout(() => {
+                    document.getElementById(`question-${currentQuestion}`).classList.add('active');
+                    updateProgress();
+                }, 200);
+            } else {
+                // Show result
+                setTimeout(() => {
+                    showResult();
+                }, 200);
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / totalQuestions) * 100;
+            document.getElementById('progress-bar').style.width = progress + '%';
+            document.getElementById('current-question').textContent = currentQuestion + 1;
+            document.getElementById('total-questions').textContent = totalQuestions;
+        }
+
+        function calculateResult() {
+            const scores = {
+                jason: 0,
+                tommy: 0,
+                alice: 0,
+                dr_crews: 0
+            };
+
+            // Scoring logic based on answers
+            Object.values(answers).forEach(answer => {
+                switch(answer) {
+                    case 'aggressive':
+                    case 'forest':
+                    case 'revenge':
+                    case 'rage':
+                    case 'tool':
+                    case 'crafts':
+                    case 'loner':
+                    case 'power':
+                    case 'violence':
+                    case 'strength':
+                        scores.jason++;
+                        break;
+                    
+                    case 'protective':
+                    case 'camp':
+                    case 'justice':
+                    case 'trust':
+                    case 'enemy':
+                    case 'sports':
+                    case 'leader':
+                    case 'family':
+                    case 'action':
+                    case 
